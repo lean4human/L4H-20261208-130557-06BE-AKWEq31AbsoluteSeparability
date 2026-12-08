@@ -24,6 +24,30 @@
           "value": "该蕴含为任意双体维数的绝对可分性提供了显式线性谱判据，并使内接多面体体积成为绝对可分谱集体积的下界。较高维数中，整个绝对 PPT 谱集是否等于绝对可分谱集，还涉及此多面体之外的谱。"
         }
       },
+      "review": {
+        "boundary_cases": "Includes dimensions 2 × 2, all m = n cases, equal eigenvalues, equality in the inequality, and the flat rank-(mn−1) spectrum with final entry zero.",
+        "correspondence": {
+          "conclusion": "For every global unitary U, UρU† is a finite sum of Kronecker products of positive semidefinite local matrices.",
+          "correspondence": "With D = mn and Lean index i starting at zero, the least, lower-tail and upper-tail entries are D − 1, D − i − 2 and i. The bilingual statements preserve the inequality and the full global unitary quantifier.",
+          "definitions": "The paper defines separability by sums of tensor products of positive semidefinite matrices and absolute separability by every global unitary conjugate. The target uses the tensor-product basis, Kronecker products and Mathlib's matrix unitary group.",
+          "hypotheses": "Natural dimensions 2 ≤ m ≤ n, a trace-one positive semidefinite matrix on the bipartite complex space, and exactly Eq. (31) on its antitone real spectrum counted with multiplicity.",
+          "reviewer": "site-review-tyIShTmuPFfBahVdm9ZtHWkzmT0VRgB96Jl81w1UjhU",
+          "scope": "Section 6.1 identifies the ordered inscribed polytope with the Eq. (31) half-space, giving the v1 phrasing. The two same-paper Conjecture 6.7 entries concern maxima of purity for particular dimensions. Equality of the full APPT and ASEP sets is a wider question.",
+          "source_statement": "arXiv:2608.03390v2, Section 7, p. 39 asks whether the linear condition (31) suffices for absolute separability. Eq. (31) is in Theorem 6.2, p. 23."
+        },
+        "dependencies": "The proposition imports Mathlib. The independently checked proof cites TrureTuring AhiableKothakondaWinterEq31.result at 6a8f937d37846efcc7c664305f7b5038f5239c57.",
+        "domains": "Complex matrices on Fin m × Fin n, with real eigenvalues and natural finite indices.",
+        "evidence": {
+          "audit_sha256": "bcb7eb00c8cad41a6a08d47fcc9f583334a7617c8e5ba249bf06908378e0d97e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "493ea6f5152b02ba6bf458b69a455bc325f2212f296b733631a633d7192699bb"
+        },
+        "nonvacuity": "The normalized identity has the constant eigenvalue 1/(mn), satisfies Eq. (31) with slack 2/(mn), and is a product state. The identity is a global unitary.",
+        "preparer": "site-publication-7ad7bbdda94a5166c27c67bb8b866157882d0e77",
+        "reviewer": "site-review-tyIShTmuPFfBahVdm9ZtHWkzmT0VRgB96Jl81w1UjhU",
+        "source_sha256": "02db9784ed7234c0ab2c64ef8812d396082a58a0ed4f5809ac3449cf4fe99f91",
+        "target_digest": "81d369277cc1c9f9242f0b7348a856e3ee3b50415aa34c2c011858168acc1cd7"
+      },
       "source": {
         "authors": [
           "Jennifer Ahiable",
@@ -36,7 +60,7 @@
         "revision": "7ad7bbdda94a5166c27c67bb8b866157882d0e77",
         "sha256": "02db9784ed7234c0ab2c64ef8812d396082a58a0ed4f5809ac3449cf4fe99f91"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "81d369277cc1c9f9242f0b7348a856e3ee3b50415aa34c2c011858168acc1cd7"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes m = n and the first pair (2, 2).",
+      "clause": "dimensions",
+      "conclusion": "The implication is checked separately for every admissible pair.",
+      "definitions": "Fin m × Fin n indexes the standard tensor-product basis.",
+      "dependencies": "Mathlib finite types and the cardinality of Fin m × Fin n.",
+      "hypotheses": "Both factors have dimension at least two and are ordered by size.",
+      "nonvacuity": "Every pair has the normalized identity as a density matrix satisfying Eq. (31).",
+      "quantifiers": "All natural m and n with 2 ≤ m ≤ n are included.",
+      "scope_and_credit": "arXiv:2608.03390v2, Section 1 and Section 6.1. Johnston's 2013 Theorem 1 supplies the m = 2 case in combination with Theorem 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues and singular states are allowed.",
+      "clause": "density-matrix",
+      "conclusion": "The same matrix supplies the ordered spectrum and every global conjugate.",
+      "definitions": "PosSemidef gives Hermitian positivity and trace is the complex matrix trace.",
+      "dependencies": "Mathlib matrix positivity, trace and Hermitian spectral theorem.",
+      "hypotheses": "The hypotheses are positive semidefiniteness and trace one.",
+      "nonvacuity": "The normalized identity has trace one and is positive semidefinite.",
+      "quantifiers": "Every complex bipartite density matrix of size mn is allowed.",
+      "scope_and_credit": "arXiv:2608.03390v2, Section 1 and Theorem 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal eigenvalues and a zero least eigenvalue are included.",
+      "clause": "ordered-spectrum",
+      "conclusion": "The value at index i represents the paper's eigenvalue at index i + 1.",
+      "definitions": "Mathlib eigenvalues₀ enumerates the real Hermitian spectrum in antitone Fin order.",
+      "dependencies": "Mathlib eigenvalues₀_antitone and PosSemidef.eigenvalues_nonneg.",
+      "hypotheses": "Positive semidefiniteness gives nonnegativity. Fin.cast matches equal cardinalities.",
+      "nonvacuity": "The normalized identity has constant spectrum 1/(mn).",
+      "quantifiers": "The map supplies all mn eigenvalues with multiplicity.",
+      "scope_and_credit": "arXiv:2608.03390v2, Theorem 6.2, p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed, and each sum has one term when m = 2.",
+      "clause": "eq31",
+      "conclusion": "The inequality is the premise of the implication to absolute separability.",
+      "definitions": "With D = mn, zero-based D − 1 is lambda_D, D − k.val − 2 is lambda_(D−k), and k.val is lambda_k.",
+      "dependencies": "Finite sums, ordered real arithmetic and the Mathlib Hermitian spectrum.",
+      "hypotheses": "The least eigenvalue is weighted by two and the two sums have the stated direction.",
+      "nonvacuity": "The normalized identity gives slack 2/(mn). The diagonal state with D − 1 copies of 1/(D − 1) and one zero gives equality.",
+      "quantifiers": "Fin (m - 1) enumerates precisely the paper's indices k = 1 through m − 1.",
+      "scope_and_credit": "Theorem 6.2, Eq. (31), and Section 6.1 in v2. Section 7 in v1 asks the equivalent inscribed-polytope inclusion. The paper establishes absolute PPT under this premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identity and all nonlocal unitaries are included.",
+      "clause": "global-unitary",
+      "conclusion": "The conclusion concerns U times rho times its adjoint.",
+      "definitions": "Matrix.unitaryGroup expresses the full complex unitary group and star is conjugate transpose.",
+      "dependencies": "Mathlib matrix star and unitary groups.",
+      "hypotheses": "U is unitary on the combined basis.",
+      "nonvacuity": "The unitary group contains the identity.",
+      "quantifiers": "Every global unitary on the full tensor-product space is quantified.",
+      "scope_and_credit": "Absolute separability as defined in Section 1, with the implication asked in Section 7 of v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero terms may be removed. Trace one excludes an empty sum as a witness.",
+      "clause": "separability",
+      "conclusion": "Every such conjugate admits a separable decomposition.",
+      "definitions": "AKWEq31.separable is a finite sum of Kronecker products of local positive semidefinite matrices.",
+      "dependencies": "Mathlib Kronecker products, matrix trace and unitarity.",
+      "hypotheses": "The conjugate remains positive semidefinite and has trace one. Dividing nonzero local factors by their traces turns the finite-sum decomposition into a convex decomposition into product density matrices.",
+      "nonvacuity": "The normalized identity is a product of normalized local identities and every global conjugate equals itself.",
+      "quantifiers": "For each conjugate there is a finite family of local factor pairs.",
+      "scope_and_credit": "Section 1 gives the finite-sum criterion and Section 7 asks this sufficiency direction. Conjecture 6.7 is the accompanying maximum-purity question. The general ASEP and APPT equality concerns the full spectrahedral set.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "493ea6f5152b02ba6bf458b69a455bc325f2212f296b733631a633d7192699bb",
+  "repository": "lean4human/L4H-20261208-130557-06BE-AKWEq31AbsoluteSeparability",
+  "reviewer_operation": "site-review-tyIShTmuPFfBahVdm9ZtHWkzmT0VRgB96Jl81w1UjhU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original v2 Section 7 question asks for this very implication. Equation (31) supplies the entire premise, with Theorem 6.2 and Section 6.1 specifying its ordered spectral domain. Section 1 supplies the finite positive tensor sum and all-global-unitaries definitions. For the v1 reading, the ordered slice of the polytope equals the half-space in Section 6.1. Concretely the worst row of (30) can place the minimum on the diagonal and pair the highest m − 1 eigenvalues with the next m − 1 above the minimum, using 2m − 1 distinct positions. This recovers exactly Eq. (31), and all rows follow from its bound. The frozen English and Chinese input and the exact Lean target preserve every dimension, both density conditions, spectral multiplicities, the non-strict inequality in the stated direction, all global unitaries, and separability of each orbit member. The citation records the first explicit question in v1, the restatement in v2, and prior credit for the qubit–qudit case. Conjecture 6.7, the nearby extreme-point questions in Section 5, and the full APPT versus ASEP equality concern distinct claims.",
+  "source_digest": "02db9784ed7234c0ab2c64ef8812d396082a58a0ed4f5809ac3449cf4fe99f91",
+  "target_id": "proposition"
+}
