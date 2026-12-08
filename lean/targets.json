@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-130557-06BE-AKWEq31AbsoluteSeparability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $2\\le m\\le n$ and let $\\rho$ be a bipartite density matrix with eigenvalues $\\lambda_1\\ge\\cdots\\ge\\lambda_{mn}\\ge0$. Does the linear spectral inequality\n\n$$2\\lambda_{mn}+\\sum_{k=1}^{m-1}\\lambda_{mn-k}\\ \\ge\\ \\sum_{k=1}^{m-1}\\lambda_k.$$\n\nimply that for every global unitary $U\\in\\mathrm U(mn)$, the state $U\\rho U^\\dagger$ is separable?",
+          "title": "Ahiable, Kothakonda and Winter’s Eq. (31) for absolute separability",
+          "value": "The implication gives an explicit linear spectral certificate for absolute separability in every bipartite dimension and makes the volume of the inscribed polytope a lower bound for the volume of the absolutely separable spectra. The question of equality between the full sets of absolute PPT and absolutely separable spectra for the higher dimensions extends beyond this polytope."
+        },
+        "zh": {
+          "statement": "设 $2\\le m\\le n$，双体密度矩阵 $\\rho$ 的特征值为 $\\lambda_1\\ge\\cdots\\ge\\lambda_{mn}\\ge0$。线性谱不等式\n\n$$2\\lambda_{mn}+\\sum_{k=1}^{m-1}\\lambda_{mn-k}\\ \\ge\\ \\sum_{k=1}^{m-1}\\lambda_k.$$\n\n是否蕴含对每个全局酉矩阵 $U\\in\\mathrm U(mn)$，$U\\rho U^\\dagger$ 均可分？",
+          "title": "Ahiable、Kothakonda 和 Winter 的式 (31) 对绝对可分的充分性",
+          "value": "该蕴含为任意双体维数的绝对可分性提供了显式线性谱判据，并使内接多面体体积成为绝对可分谱集体积的下界。较高维数中，整个绝对 PPT 谱集是否等于绝对可分谱集，还涉及此多面体之外的谱。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jennifer Ahiable",
+          "Naga Bhavya Teja Kothakonda",
+          "Andreas Winter"
+        ],
+        "locator": "arXiv:2608.03390v2, §7, p. 39, the paragraph asking for sufficiency of Eq. (31). The inequality is in Theorem 6.2, p. 23.",
+        "path": "README.md",
+        "prior_credit": "Ahiable, Kothakonda and Winter pose the question in arXiv:2608.03390v1, §7, and restate it using Eq. (31) in v2, §7. Their Theorem 6.2 gives absolute PPT. Together with Johnston’s 2013 Theorem 1, that yields the m = 2 case. The TrureTuring declaration AhiableKothakondaWinterEq31.result at 6a8f937d37846efcc7c664305f7b5038f5239c57 proves the full implication, including 3 ≤ m ≤ n.",
+        "revision": "7ad7bbdda94a5166c27c67bb8b866157882d0e77",
+        "sha256": "02db9784ed7234c0ab2c64ef8812d396082a58a0ed4f5809ac3449cf4fe99f91"
+      },
+      "state": "preparing",
+      "target_digest": "81d369277cc1c9f9242f0b7348a856e3ee3b50415aa34c2c011858168acc1cd7"
+    }
+  }
 }
